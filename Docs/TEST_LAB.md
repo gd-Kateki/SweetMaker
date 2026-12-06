@@ -1,30 +1,22 @@
-# Test Lab — production and development testing
+# Test Lab — development testing
 
-The Game scene now has a **TEST LAB** button near the upper-right corner, below
-the top HUD area. It opens a safe-area-aware, scrollable testing panel with four
-tabs, a live wallet/energy/rebirth summary and persistent action feedback.
-The panel uses its own 720 × 1280 UI scaling and the existing EventSystem.
+The Game scene has a **TEST LAB** button in the Editor and Android development
+builds. It opens a safe-area-aware, scrollable testing panel with four tabs, a
+live wallet/energy/rebirth summary and persistent action feedback. The panel uses
+its own 720 × 1280 UI scaling and the existing EventSystem. Android release builds
+do not include the panel.
 
-## Production testing switch
+## Release build protection
 
-`Assets/_Game/Resources/DeveloperTestingSettings.asset` contains
-**Enable Production Cheat Panel**. It is currently **enabled**, as requested.
-This admits the panel and commands in non-development Android builds. Editor
-and normal Android development builds remain supported.
+`Assets/_Game/Resources/DeveloperTestingSettings.asset` is currently **disabled**.
+Test Lab remains available in the Editor and Android development builds. The
+production enable menu has been removed; the remaining Disable Production Cheat
+Panel command turns the setting off if a local QA checkout needs cleanup.
 
-Menus:
-
-- Tools → Sweet Maker → Testing → Enable Production Cheat Panel
-- Tools → Sweet Maker → Testing → Disable Production Cheat Panel
-
-The switch is a build-time asset setting, not a player preference. Rebuild the
-app after changing it. Missing/disabled settings prevent the panel from being
-installed in an ordinary release build and reject its mutation commands.
-
-Production testing uses the existing **release save and UGS production account**.
-It does not secretly switch environments or redirect saves. Changes can therefore
-reach cloud backups and leaderboards through the normal sync flow. The panel
-identifies production testing in its header. Use the intended QA accounts.
+The Android pre-build validator blocks every non-development Android build while
+the setting is enabled. This prevents a release bundle from accidentally including
+the panel or exposing its commands. Rebuild after changing the setting. Do not
+re-enable it for a public release.
 
 ## Actions
 
@@ -74,10 +66,10 @@ actions remain controlled by the panel.
 
 ## Before wider distribution
 
-Disable production testing and create a new release bundle when the testing
-period is finished. The signed release build helper records whether production
-cheats were enabled in its build-info file. Verify the panel on a Play-installed
-release build; automated Editor tests do not replace the device test.
+The public release bundle must be built with the production cheat setting
+disabled. The Android pre-build validator enforces this. Verify that Test Lab is
+absent from the Play-installed release; development builds remain available for
+QA.
 
 
 ## Validation

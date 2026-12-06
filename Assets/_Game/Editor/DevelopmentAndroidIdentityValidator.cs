@@ -32,6 +32,13 @@ internal sealed class DevelopmentAndroidIdentityValidator :
         AndroidBuildIdentitySnapshot identity =
             AndroidBuildIdentityGuard.Validate(report);
 
+        if (!isDevelopmentBuild &&
+            Resources.Load<DeveloperTestingSettings>("DeveloperTestingSettings")?.enableProductionCheatPanel == true)
+        {
+            throw new BuildFailedException(
+                "Android release build blocked: Test Lab must be disabled before public distribution.");
+        }
+
         Debug.Log(
             (isDevelopmentBuild
                 ? "DEVELOPMENT BUILD IDENTITY"

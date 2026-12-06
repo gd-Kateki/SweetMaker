@@ -793,6 +793,7 @@ GameObject:
   - component: {fileID: 219666852}
   - component: {fileID: 219666851}
   - component: {fileID: 219666850}
+  - component: {fileID: 934765012345678901}
   m_Layer: 0
   m_Name: ShopButton
   m_TagString: Untagged
@@ -864,6 +865,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &934765012345678901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219666848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d147a556ea8a4f318bb9701c5b89c002, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShopUnavailableNoticeUI
 --- !u!114 &219666851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1044,6 +1057,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CafeProfileUI
   cardRoot: {fileID: 2012395006}
+  filledStarSprite: {fileID: 21300000, guid: 59f69e64ce6747b594e060ffca9633ed, type: 3}
+  outlineStarSprite: {fileID: 21300000, guid: c96f6aa4f5ec470e874531d95bfe88ab, type: 3}
 --- !u!1001 &279097950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8727,62 +8742,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   clips:
   - id: 0
-    clip: {fileID: 8300000, guid: 92d6ae37bba342f438647272e2cf07ad, type: 3}
+    clip: {fileID: 8300000, guid: 7a1049e3344b4f76bc038644554851bd, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 1
-    clip: {fileID: 8300000, guid: 29a4c2673011e52408b54422b10f7631, type: 3}
+    clip: {fileID: 8300000, guid: d1df08ceb9ae48c5ad11d80eaa29c9f4, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 2
-    clip: {fileID: 8300000, guid: cd40e5c986552914d9e21ce363318434, type: 3}
+    clip: {fileID: 8300000, guid: 378de1ca3d524a67a5d99f8e880b288e, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 3
-    clip: {fileID: 8300000, guid: 7181c36ac785a8143a91bb26cf3f5940, type: 3}
+    clip: {fileID: 8300000, guid: c7f93b2b4516476898fb66c91c6e36fc, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 4
-    clip: {fileID: 8300000, guid: 9f612d15b49b8f64f886d6059e93e0ab, type: 3}
+    clip: {fileID: 8300000, guid: beb423fa12f64c319b49bc3020966d5f, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 5
-    clip: {fileID: 8300000, guid: 971ccdcae7ed8c446ac620b6534d7355, type: 3}
+    clip: {fileID: 8300000, guid: 430544d4b5794c02b7efa9e053aa4d7a, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 6
-    clip: {fileID: 8300000, guid: d8dff072d7dbded408c828b0f267fd02, type: 3}
+    clip: {fileID: 8300000, guid: 408f2df2c4174d26bcef3851e7456eb7, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 7
-    clip: {fileID: 8300000, guid: 64edfcc03b179df46a69c0670f94d9af, type: 3}
+    clip: {fileID: 8300000, guid: 8c9c96d502174a64bae88b4df716e753, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 8
-    clip: {fileID: 8300000, guid: ad3dd208732a64e47acfe5fbb7b33a21, type: 3}
+    clip: {fileID: 8300000, guid: 144385408b62486fa6938d617bc87170, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 9
-    clip: {fileID: 8300000, guid: b3281c5b1be78a5408f4cc87e10329fd, type: 3}
+    clip: {fileID: 8300000, guid: 093e247a57c64c09b37225fed19e38c4, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 10
-    clip: {fileID: 8300000, guid: 806c1cd1bd48b184ea0c1fb5873a355c, type: 3}
+    clip: {fileID: 8300000, guid: 40d937aaac2a4188bace627f28e8861e, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0
   - id: 11
-    clip: {fileID: 8300000, guid: 3993c56b1a595fe4eb8c66b4f1ab55e1, type: 3}
+    clip: {fileID: 8300000, guid: c0d54ff401ca4f2cbcb5fe01d33bc6fc, type: 3}
     baseVolume: 1
     pitchVariation: 0
     minimumReplayInterval: 0

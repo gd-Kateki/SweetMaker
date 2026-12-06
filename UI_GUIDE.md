@@ -238,7 +238,7 @@ screens. Additional views can be captured with UI Designer when displayed.
 | `TutorialHighlight` | Target-following tutorial highlight | Profile/HybridTutorialHighlightUI.cs |
 | `EnergyHUD` | Scene energy HUD plus generated + button | UI/EnergyHudUI.cs |
 | `SettingsArtwork` | Complete shared Settings screen, including account/cloud/privacy/analytics; editor-visible Canvas and section navigation | UI/SettingsScreenPresentation.cs + Editor/SettingsDesignerWindow.cs |
-| `DeveloperCheatsV2` / `DeveloperButtonV2` | Test Lab and launcher; Editor/dev plus explicitly enabled production testing | Development/DeveloperCheatPanel.cs |
+| `DeveloperCheatsV2` / `DeveloperButtonV2` | Test Lab and launcher; Editor and Android development builds only | Development/DeveloperCheatPanel.cs |
 | `AndroidLogConsole` | Android development log/error console | Development/AndroidDevelopmentConsole.cs |
 
 ## Customization implementation

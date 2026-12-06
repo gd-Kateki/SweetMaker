@@ -13,9 +13,11 @@ public sealed class CafeProfileUI : MonoBehaviour
     private readonly Color cardColor = new Color(0.12f, 0.08f, 0.16f, 0.96f);
     private readonly Color panelColor = new Color(0.08f, 0.05f, 0.11f, 0.98f);
     private readonly Color goldColor = new Color(1f, 0.78f, 0.25f, 1f);
-    private readonly Color mutedStarColor = new Color(0.45f, 0.42f, 0.48f, 1f);
 
     [SerializeField] private GameObject cardRoot;
+    [SerializeField] private Sprite filledStarSprite;
+    [SerializeField] private Sprite outlineStarSprite;
+    private readonly Image[] panelStarImages = new Image[StarCount];
     private GameObject panelRoot;
     private Button cardButton;
     private Button closeButton;
@@ -283,6 +285,25 @@ public sealed class CafeProfileUI : MonoBehaviour
             TextAlignmentOptions.Center, goldColor);
         SetAnchors(panelStarsText.gameObject, new Vector2(0.08f, 0.45f),
             new Vector2(0.92f, 0.57f), Vector2.zero, Vector2.zero);
+        panelStarsText.text = string.Empty;
+
+        const float starSize = 24f;
+        const float starSpacing = 5f;
+        for (int i = 0; i < panelStarImages.Length; i++)
+        {
+            GameObject starObject = CreateRect($"Star{i + 1}", panelStarsText.transform);
+            Image starImage = starObject.AddComponent<Image>();
+            starImage.preserveAspect = true;
+            starImage.raycastTarget = false;
+            panelStarImages[i] = starImage;
+
+            float centerX = (i - (panelStarImages.Length - 1) * 0.5f) *
+                (starSize + starSpacing);
+            SetAnchors(starObject, new Vector2(0.5f, 0.5f),
+                new Vector2(0.5f, 0.5f),
+                new Vector2(centerX - starSize * 0.5f, -starSize * 0.5f),
+                new Vector2(centerX + starSize * 0.5f, starSize * 0.5f));
+        }
 
         moneyText = CreateText(panel.transform, "MoneyEarned", 19f,
             TextAlignmentOptions.Center, Color.white);
@@ -797,10 +818,10 @@ public sealed class CafeProfileUI : MonoBehaviour
             progressionManager.TryGetCafeStarLevel(out starLevel);
         }
 
-        string stars = BuildStars(starLevel);
+        RenderStars(starLevel);
         SetText(panelNameText, cafeName);
         SetText(panelTitleText, title);
-        SetText(panelStarsText, stars);
+        SetText(panelStarsText, string.Empty);
         SetText(moneyText, economyManager == null
             ? "Money Earned: --"
             : $"Money Earned: ${economyManager.TotalMoneyEarned:N0}");
@@ -809,14 +830,18 @@ public sealed class CafeProfileUI : MonoBehaviour
             : $"Orders Completed: {economyManager.TotalOrdersCompleted:N0}");
     }
 
-    private string BuildStars(int filledCount)
+    private void RenderStars(int filledCount)
     {
         filledCount = Mathf.Clamp(filledCount, 0, StarCount);
-        string result = string.Empty;
-        for (int i = 0; i < StarCount; i++)
-            result += i < filledCount ? "<color=#FFD04A>★</color>" :
-                $"<color=#{ColorUtility.ToHtmlStringRGB(mutedStarColor)}>☆</color>";
-        return result;
+        for (int i = 0; i < panelStarImages.Length; i++)
+        {
+            Image star = panelStarImages[i];
+            if (star == null)
+                continue;
+
+            star.sprite = i < filledCount ? filledStarSprite : outlineStarSprite;
+            star.enabled = star.sprite != null;
+        }
     }
 
     private static GameObject CreateRect(string name, Transform parent)

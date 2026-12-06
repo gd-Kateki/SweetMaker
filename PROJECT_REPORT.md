@@ -155,7 +155,13 @@ SDK initialization failures now retry after 30 seconds while advertising remains
 
 The project includes analytics consent/bootstrap and startup privacy UI with a configured privacy-policy link. Settings provide account and backup interaction alongside local preferences. Existing analytics tests cover consent/bootstrap behavior; this does not independently establish dashboard data collection or advertising consent compliance.
 
-The Android log/error console remains development-only. The redesigned Test Lab cheat panel can also be included in Android production testing builds using DeveloperTestingSettings; it is currently enabled for QA. Disable that explicit setting for a normal public release. Keep build identity guards and reset/diagnostic tooling: they help prevent mixing development and release accounts or saves. `MobileFrameRateController` adapts the target rate to the mobile display's available refresh rate.
+The Android log/error console and redesigned Test Lab cheat panel are excluded
+from Android release builds. Test Lab remains available in Editor and Android
+development builds. The editor menu for enabling production testing was removed, and the Android
+pre-build validator blocks release builds if the setting is enabled. Keep build
+identity guards and reset/diagnostic tooling: they help prevent mixing development
+and release accounts or saves. `MobileFrameRateController` adapts the target rate
+to the mobile display's available refresh rate.
 
 ## 12. Dependencies
 
@@ -257,9 +263,20 @@ Game-owned runtime views now support visual prefab overrides through the indepen
 Validation: full Unity EditMode suite passed 669/669 tests after integration, including capture/binding checks, preservation of button actions/live text and existing game regressions. These are automated checks; custom artwork still needs visual review on target devices.
 
 
-## Production Test Lab update — 6 November 2026
+## Public release Test Lab cleanup — 6 December 2026
 
-The Game scene now exposes TEST LAB in Editor, Android development builds and explicitly configured production Android testing builds. DeveloperTestingSettings.enableProductionCheatPanel is enabled for the requested QA release. Release save paths, production UGS and normal cloud/leaderboard sync remain active; cheat changes are real test-account progress. The release build helper records the production-cheat flag in build-info.txt.
+The production cheat setting is disabled. Test Lab remains available in Editor and
+Android development builds, while the production enable menu was removed. The
+Android pre-build validator blocks non-development Android builds if the setting is
+enabled. No signed release bundle or Android device verification was performed as
+part of this cleanup.
+## Production Test Lab update — 6 November 2026 (historical configuration)
+
+At the time of this update, the Game scene exposed TEST LAB in Editor, Android
+development builds, and explicitly configured production Android testing builds.
+The production setting was enabled for QA; it was later disabled for public release
+preparation. The current Android pre-build guard blocks release builds while that
+setting is enabled.
 
 Four tabs separate Economy, Progress, Board and Services. The panel has independent mobile UI scaling, safe-area layout, a summary and fixed action feedback; modal ownership blocks underlying input and is released on close/scene changes. Tools include original cash/rebirth/spawn/order/board actions plus energy 50, lifetime earnings/order test counters, Save Now, cloud retry, a normal rewarded-energy offer and diagnostic copy. Full profile reset remains restricted to isolated development saves. Editable V2 launcher/panel prefabs are supplied. See [Test Lab instructions](Docs/TEST_LAB.md).
 

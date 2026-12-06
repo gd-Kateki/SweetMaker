@@ -66,8 +66,6 @@ internal static class DeveloperTestingEditor
             GraphicsSettings.defaultRenderPipeline = originalPipeline; QualitySettings.renderPipeline = originalQualityPipeline;
         }
     }
-    [MenuItem("Tools/Sweet Maker/Testing/Enable Production Cheat Panel")]
-    public static void EnableProductionTesting() => Configure(true);
     [MenuItem("Tools/Sweet Maker/Testing/Disable Production Cheat Panel")]
     public static void DisableProductionTesting() => Configure(false);
 

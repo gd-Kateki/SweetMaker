@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Sweet Merge/Testing/Developer Testing Settings")]
 public sealed class DeveloperTestingSettings : ScriptableObject
 {
-    [Tooltip("Include the cheat panel in non-development Android builds for QA. Turn off before public distribution.")]
+    [Tooltip("QA-only override. Do not enable for Android release; the pre-build guard will block it.")]
     public bool enableProductionCheatPanel;
 }
 

@@ -18,6 +18,21 @@ public sealed class SfxClipEntry
 
 public sealed class AudioManager : MonoBehaviour
 {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void EnsureRuntimeAudioManager()
+    {
+        if (Instance != null)
+            return;
+
+        AudioManager prefab = Resources.Load<AudioManager>("AudioManager");
+        if (prefab == null)
+        {
+            Debug.LogError("AudioManager: Resources/AudioManager prefab is missing.");
+            return;
+        }
+
+        Instantiate(prefab);
+    }
     private const int SourcePoolSize = 6;
 
     private static float ClampNormalized(float value, float fallback)

@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5997be12f87fea143a307b5273268afc, type: 3}
   m_Name: DeveloperTestingSettings
   m_EditorClassIdentifier: Assembly-CSharp::DeveloperTestingSettings
-  enableProductionCheatPanel: 1
+  enableProductionCheatPanel: 0
